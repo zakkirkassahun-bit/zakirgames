@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zakir Game Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    font-family:Arial;
+    box-sizing:border-box;
+}
+
+body{
+    background:#0f0f0f;
+    color:white;
+}
+
+/* HEADER */
+header{
+    background:#111;
+    padding:20px;
+    text-align:center;
+    border-bottom:2px solid #00ffcc;
+}
+
+header h1{
+    color:#00ffcc;
+}
+
+/* FILTER BAR */
+.filters{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:20px;
+}
+
+.filters button{
+    margin:5px;
+    padding:10px 15px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:#1f1f1f;
+    color:white;
+    transition:0.3s;
+}
+
+.filters button:hover{
+    background:#00ffcc;
+    color:black;
+}
+
+/* GAME GRID */
+.games{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    padding:20px;
+}
+
+.game-card{
+    background:#1a1a1a;
+    width:220px;
+    margin:15px;
+    border-radius:12px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.game-card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #00ffcc55;
+}
+
+.game-card img{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+}
+
+.game-card h3{
+    padding:10px;
+    color:#00ffcc;
+}
+
+.game-card p{
+    padding:0 10px;
+    font-size:13px;
+    color:#aaa;
+}
+
+.game-card a{
+    display:block;
+    margin:10px;
+    padding:8px;
+    text-align:center;
+    background:#00ffcc;
+    color:black;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#000;
+    margin-top:30px;
+    color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 Zakir Game Hub</h1>
+    <p>Play Free Online Games Instantly</p>
+</header>
+
+<!-- FILTERS -->
+<div class="filters">
+    <button onclick="filterGames('all')">All</button>
+    <button onclick="filterGames('action')">Action</button>
+    <button onclick="filterGames('racing')">Racing</button>
+    <button onclick="filterGames('sport')">Sports</button>
+</div>
+
+<!-- GAMES -->
+<div class="games">
+
+    <div class="game-card action">
+        <img src="https://via.placeholder.com/300x150/00ffcc/000?text=Shooter+Game">
+        <h3>Action Shooter</h3>
+        <p>Fast shooting battle game</p>
+        <a href="https://poki.com" target="_blank">Play</a>
+    </div>
+
+    <div class="game-card racing">
+        <img src="https://via.placeholder.com/300x150/ff4444/000?text=Car+Race">
+        <h3>Car Racing</h3>
+        <p>High speed racing game</p>
+        <a href="https://crazygames.com" target="_blank">Play</a>
+    </div>
+
+    <div class="game-card sport">
+        <img src="https://via.placeholder.com/300x150/4444ff/fff?text=Football">
+        <h3>Football Game</h3>
+        <p>Play football online</p>
+        <a href="https://miniclip.com" target="_blank">Play</a>
+    </div>
+
+    <div class="game-card action">
+        <img src="https://via.placeholder.com/300x150/ffcc00/000?text=Battle+Game">
+        <h3>Battle Arena</h3>
+        <p>Multiplayer fight game</p>
+        <a href="https://y8.com" target="_blank">Play</a>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Zakir Game Hub | Built for Gamers 🎮
+</footer>
+
+<script>
+function filterGames(category){
+    let cards = document.getElementsByClassName("game-card");
+
+    for(let i=0;i<cards.length;i++){
+        if(category === "all"){
+            cards[i].style.display = "block";
+        }else{
+            if(cards[i].classList.contains(category)){
+                cards[i].style.display = "block";
+            }else{
+                cards[i].style.display = "none";
+            }
+        }
+    }
+}
+</script>
+
+</body>
+</html>
